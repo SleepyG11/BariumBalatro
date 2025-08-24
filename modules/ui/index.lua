@@ -1,0 +1,1 @@
+require("barium/ui/config")

@@ -1,0 +1,17 @@
+[manifest]
+version = "1.0.0"
+dump_lua = true
+priority = -1
+
+[[patches]]
+[patches.pattern]
+target = "functions/UI_definitions.lua"
+pattern = "local t = create_UIBox_generic_options({back_func = 'options',contents = {create_tabs("
+position = "before"
+payload = '''
+tabs[#tabs+1] = {
+    label = "Barium",
+    tab_definition_function = G.UIDEF.barium_settings,
+}
+'''
+match_indent = true

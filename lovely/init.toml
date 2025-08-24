@@ -1,0 +1,60 @@
+[manifest]
+version = "1.0.0"
+dump_lua = true
+priority = -1
+
+# Modules
+
+[[patches]]
+[patches.module]
+source = 'modules/utils.lua'
+before = 'main.lua'
+name = 'barium/utils'
+
+[[patches]]
+[patches.module]
+source = 'modules/config.lua'
+before = 'main.lua'
+name = 'barium/config'
+
+# UI
+
+[[patches]]
+[patches.module]
+source = 'modules/ui/index.lua'
+before = 'main.lua'
+name = 'barium/ui'
+
+[[patches]]
+[patches.module]
+source = 'modules/ui/config.lua'
+before = 'main.lua'
+name = 'barium/ui/config'
+
+# Optimizations
+
+[[patches]]
+[patches.module]
+source = 'modules/optimizations/gc.lua'
+before = 'main.lua'
+name = 'barium/optimizations/gc'
+
+[[patches]]
+[patches.module]
+source = 'modules/optimizations/dead_elements.lua'
+before = 'main.lua'
+name = 'barium/optimizations/dead_elements'
+
+[[patches]]
+[patches.module]
+source = 'modules/optimizations/optimize_ui.lua'
+before = 'main.lua'
+name = 'barium/optimizations/optimize_ui'
+
+# Init  
+
+[[patches]]
+[patches.copy]
+target = "main.lua"
+position = "append"
+sources = ["index.lua"]
