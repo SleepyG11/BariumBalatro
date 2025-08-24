@@ -30,24 +30,39 @@ function barium_calc(obj)
 	obj.alignment.type_list = t
 end
 
-function benchmark(name, obj)
+function benchmark_function(name, func, iterations, cycles)
+	cycles = cycles or 3
+
+	local times = {}
+	local times_sum = 0
+	for i = 1, 3 do
+		local start_time = os.clock()
+		for j = 1, iterations do
+			func()
+		end
+		local end_time = os.clock()
+		times_sum = times_sum + end_time - start_time
+		table.insert(times, end_time - start_time)
+	end
+
+	local min_time = math.min(unpack(times))
+	local max_time = math.max(unpack(times))
+	print(string.format("%s - min: %.4f | max: %.4f | average: %.4f", name, min_time, max_time, times_sum / #times))
+end
+
+function benchmark(name, obj, iterations, cycles)
 	print("----------------")
 	print("Test: " .. name)
-	local loops = 3000000
-	print(string.format("Iterations: %s", loops))
-	local start_time = os.clock()
-	for i = 1, loops do
-		balatro_calc(obj)
-	end
-	local end_time = os.clock()
-	print(string.format("Balatro - %.4f seconds", end_time - start_time))
+	iterations = iterations or 3000000
+	print(string.format("Cycles: %s", cycles))
+	print(string.format("Iterations: %s", iterations))
 
-	start_time = os.clock()
-	for i = 1, loops do
+	benchmark_function("Balatro", function()
+		balatro_calc(obj)
+	end, iterations, cycles)
+	benchmark_function("Barium ", function()
 		barium_calc(obj)
-	end
-	end_time = os.clock()
-	print(string.format("Barium  - %.4f seconds", end_time - start_time))
+	end, iterations, cycles)
 end
 
 function bootstrap()
@@ -69,9 +84,11 @@ function bootstrap()
 			type_list = {},
 		},
 	}
-	benchmark("Single-symbol alignment: 'a'", obj_1)
-	benchmark("Most common type of alignment: 'cmi'", obj_2)
-	benchmark("All-in-one alignment: 'amcbtlri'", obj_3)
+	print("")
+	print("Balatro alignment resolving benchmark")
+	benchmark("Single-symbol alignment: 'a'", obj_1, 1000000, 5)
+	benchmark("Most common type of alignment: 'cmi'", obj_2, 1000000, 5)
+	benchmark("Inpractical case: all-in-one alignment: 'amcbtlri'", obj_3, 1000000, 5)
 end
 
 bootstrap()
