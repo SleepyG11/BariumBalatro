@@ -8,4 +8,3 @@ require("barium/ui")
 
 require("barium/optimizations/gc")
 require("barium/optimizations/dead_elements")
-require("barium/optimizations/optimize_ui")

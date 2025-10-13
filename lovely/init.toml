@@ -45,12 +45,6 @@ source = 'modules/optimizations/dead_elements.lua'
 before = 'main.lua'
 name = 'barium/optimizations/dead_elements'
 
-[[patches]]
-[patches.module]
-source = 'modules/optimizations/optimize_ui.lua'
-before = 'main.lua'
-name = 'barium/optimizations/optimize_ui'
-
 # Init  
 
 [[patches]]

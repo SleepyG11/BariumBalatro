@@ -1,9 +1,11 @@
 local function cleanup_dead_elements(ref_table, ref_key)
-	local new_values = {}
 	local target = ref_table[ref_key]
 	if not target then
 		return
 	end
+	local new_values = setmetatable({}, {
+		__mode = "v",
+	})
 	for k, v in pairs(target) do
 		if not v.REMOVED and not v.removed then
 			new_values[#new_values + 1] = v
